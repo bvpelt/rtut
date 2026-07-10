@@ -1,11 +1,11 @@
 // main.rs
-use clap::Parser;
+use clap::{CommandFactory, Parser};
 use std::env;
 use std::io::{self, Write};
 
 /// A simple file processor — this doc comment becomes the help text
 #[derive(Parser, Debug)]
-#[command(name = "processor", version, about)]
+#[command(name = "ex02", version, about)]
 struct Args {
     /// Input file to process
     #[arg(short, long)]
@@ -104,11 +104,51 @@ fn show_env_variables() {
 }
 
 fn show_clap_args() {
+    println!("Command-line arguments (using clap):");
     let args = Args::parse(); // auto-parses, validates, generates --help
+    println!("Args:{:?}", args);
 
     if args.verbose {
+        println!("Verbose mode is enabled.");
         println!("Input:   {}", args.input);
-        println!("Output:  {:?}", args.output);
+        println!(
+            "Output:  {}",
+            args.output.clone().unwrap_or_else(|| "None".to_string())
+        );
         println!("Threads: {}", args.threads);
+    }
+
+    println!("Input file: {}", args.input);
+    println!(
+        "Output file: {}",
+        args.output.clone().unwrap_or_else(|| "None".to_string())
+    );
+    println!("Threads: {}", args.threads);
+    println!("Verbose: {}", args.verbose);
+
+    // ⭐ Werkende iteratie voor Clap v4
+    let matches = Args::command().get_matches();
+    for id in matches.ids().filter(|id| id.as_str() != "Args") {
+        let id_str = id.as_str();
+        match id_str {
+            "input" | "output" => {
+                if let Some(value) = matches.get_one::<String>(id_str) {
+                    println!("Argument: {} = {}", id, value);
+                }
+            }
+            "threads" => {
+                if let Some(value) = matches.get_one::<usize>(id_str) {
+                    println!("Argument: {} = {}", id, value);
+                }
+            }
+            "verbose" => {
+                if let Some(value) = matches.get_one::<bool>(id_str) {
+                    println!("Argument: {} = {}", id, value);
+                }
+            }
+            _ => {
+                println!("Argument: {} (unknown)", id);
+            } // Negeer onbekende IDs
+        }
     }
 }
