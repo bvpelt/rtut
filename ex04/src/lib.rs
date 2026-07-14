@@ -19,7 +19,6 @@ struct Config {
     origins: Vec<String>,
 }
 
-/*
 impl Config {
     fn with_host(&self, host: impl Into<String>) -> Self {
         Config {
@@ -28,7 +27,6 @@ impl Config {
         }
     }
 }
-*/
 
 pub fn exercise() {
     let config = Config {
@@ -41,19 +39,17 @@ pub fn exercise() {
 
     // config.origins.push("another_host.com".to_string());  // compile time error
 
-    let altered_config: Config = copy_host("another_host.com".to_string(), config);
+    let altered_config: Config = copy_host("another_host.com".to_string(), &config);
     println!("altered_config: {:?}", altered_config);
 
-    /*
     let production = config.with_host("prod.example.com");
     println!("Prod: {:?}", production); // new copy with different host
-    */
 }
 
-fn copy_host(alteredhost: String, config: Config) -> Config {
+fn copy_host(alteredhost: String, config: &Config) -> Config {
     let config_host: Config = Config {
-        host: alteredhost,
-        ..config
+        host: alteredhost.to_string(),
+        ..config.clone()
     };
 
     return config_host;
