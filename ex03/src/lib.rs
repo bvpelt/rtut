@@ -35,14 +35,23 @@ pub fn exercise() {
 /// Convert celcius to fahrenheit
 /// - only give a valid response for temperatures above absolute zero -273.15.
 ///
-/// # examples
+/// # Examples
+///
+/// ```
+/// use ex03::{celsius_to_fahrenheit};
 ///
 /// let result = celsius_to_fahrenheit(0.0);
 /// assert_eq!(result, 32.0);
+/// ```
+///
+/// ```
+/// use ex03::{celsius_to_fahrenheit};
 ///
 /// let result = celsius_to_fahrenheit(-273.15 - 1.0);
 /// assert!(result.is_nan());
-///  
+/// ```
+///
+
 pub fn celsius_to_fahrenheit(c: f64) -> f64 {
     if c < ABSOLUTE_ZERO_C {
         return f64::NAN;
